@@ -1,0 +1,3 @@
+import { SlashCommandBuilder, PermissionFlagsBits } from "discord.js";
+export default { data: new SlashCommandBuilder().setName("kick").setDescription("Kick a member.").setDefaultMemberPermissions(PermissionFlagsBits.KickMembers).addUserOption(o=>o.setName("user").setDescription("Member to kick").setRequired(true)).addStringOption(o=>o.setName("reason").setDescription("Reason")),
+async execute(i) { const u=i.options.getUser("user"), m=await i.guild.members.fetch(u.id); if(!m.kickable) return i.reply({content:"I cannot kick this member.",ephemeral:true}); await m.kick(i.options.getString("reason")||"No reason provided"); await i.reply(`Kicked **${u.tag}**.`); } };
